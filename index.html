@@ -51,23 +51,23 @@ button:focus-visible{outline:3px solid #1d6fd0;outline-offset:2px}
 #start #nivt{font-size:15px;min-height:1.45em}
 .btns{display:flex;flex-wrap:wrap;gap:10px}.btns button{flex:1 1 140px;padding:0 10px}
 /* activiteit */
-#end header{display:flex;gap:12px;align-items:center;padding:14px 16px 0}
-#end header img{width:52px;height:52px;border-radius:50%;background:#ffd34d;object-fit:cover;object-position:50% 50%}
+#end header{display:flex;gap:10px;align-items:center;padding:10px 16px 0}
+#end header img{width:42px;height:42px;border-radius:50%;background:#ffd34d;object-fit:cover;object-position:50% 50%}
 #end header strong,#end header span{display:block;line-height:1.25}
 #end header span{font-size:14px;color:#5b6472}
-#end .body{padding:10px 16px 16px}
-#end h2{font-size:32px}
-#stats{display:flex;gap:22px;margin:10px 0}
+#end .body{padding:6px 16px 12px;font-size:15px;line-height:1.35}
+#end h2{font-size:26px}
+#stats{display:flex;gap:22px;margin:6px 0 8px}
 #stats div{font-size:14px;color:#5b6472}
-#stats b{display:block;font-size:25px;line-height:1.1;color:var(--ink)}
-#map{display:block;width:calc(100% + 32px);height:150px;margin:0 -16px;background:#dfe9cf}
-#who{font-weight:600;margin:10px 0 6px}
-#com p{margin-bottom:4px}
-#end .btns{margin-top:14px}
-#gift{background:#ffd34d;padding:18px 16px;text-align:center}
-#gift h2{font-size:38px;margin-bottom:4px}
+#stats b{display:block;font-size:22px;line-height:1.1;color:var(--ink)}
+#map{display:block;width:calc(100% + 32px);height:96px;margin:0 -16px;background:#dfe9cf}
+#who{font-weight:600;margin:8px 0 3px}
+#com p{margin-bottom:2px}
+#end .btns{margin-top:0;gap:8px}#end .btns button{min-height:46px;font-size:18px}#end #retry{flex-basis:100%}
+#gift{background:#ffd34d;padding:10px 14px;text-align:center;font-size:15px;line-height:1.35}
+#gift h2{font-size:30px;margin-bottom:2px}
 
-@media(max-height:600px){#map{height:110px}#start h1{font-size:38px}}
+@media(max-height:600px){#map{height:80px}#start h1{font-size:38px}}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
 </head>
@@ -116,8 +116,8 @@ button:focus-visible{outline:3px solid #1d6fd0;outline-offset:2px}
     <p id="desc"></p>
     <div id="stats"></div>
     <svg id="map" viewBox="0 0 400 150" role="img" aria-label="Gelopen route in de vorm van een bierglas">
-      <path d="M0 118Q90 96 180 122T400 104V150H0Z" fill="#b9d8e6"/>
-      <path d="M0 40L400 62M70 0L96 150M320 0L300 150" stroke="#fff" stroke-width="7" fill="none"/>
+      <path d="M-200 118H0Q90 96 180 122T400 104H600V150H-200Z" fill="#b9d8e6"/>
+      <path d="M-200 29L600 73M70 0L96 150M320 0L300 150" stroke="#fff" stroke-width="7" fill="none"/>
       <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="5">
         <path id="r0" stroke="#fc520033"/><path id="r1" stroke="#fc5200" pathLength="100"/>
       </g>
@@ -494,7 +494,7 @@ function spawn(sp){
   if(ty!=='gans'&&!d.vx&&Math.random()<.5)[-38,0,38].forEach((q,i)=>G.items.push({k:1,x:x+q,y:i===1?122:104}));
   const v=speed(),g=v*niv().ruimte*(Math.max(1.02,1.4-.035*k)+rnd(0,k<1?1.1:.75))+d.w+(d.vx?70:0); G.gap=g;
   const mid=x+g*.52+(d.vx?30:0);
-  if(k>=G.nextBeer){G.nextBeer=k+rnd(2,2.7);G.items.push({b:1,x:mid,y:62})}
+  if(k>=G.nextBeer&&(G.endless||k<DOEL-1)){G.nextBeer=k+rnd(2,2.7);G.items.push({b:1,x:mid,y:62})}
   else if(Math.random()<.5)[-26,0,26].forEach(q=>G.items.push({k:1,x:mid+q,y:32}));
 }
 function die(o){stil(.4);G.state='dead';G.cause=pick(OB[o.ty].msg);G.wait=1;G.vy=260;G.y+=1;G.boost=0;burst(PX,GY-20,14,['#fff','#fc5200','#e4f222']);beep(300,.45,60,'sawtooth',.07);try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}}
@@ -529,12 +529,12 @@ function step(dt){
       if(G.lastKm>=5&&!save.five){save.five=true;store()}}
     if(G.boost>0){G.boost-=dt;if(!calm&&Math.random()<.1)G.parts.push({x:PX-12,y:GY-G.y-rnd(15,50),vx:-90,vy:-60,t:.6,col:'#fff8e6',r:rnd(2,5)});if(G.boost<=0){G.safe=1.1;toast('Uitgewerkt. Helaas.',1000)}}
     else if(G.safe>0)G.safe-=dt;
-    if(G.bier>=3&&G.boost<=0&&G.y===0&&!G.fans.some(o=>o.x>PX-90&&o.x<PX+190)&&!G.borden.some(o=>o.x>PX-70&&o.x<PX+150)&&(G.endless||G.km<DOEL-.4)){G.bier=0;G.safe=0;G.state='plas';G.geplast=true;G.struik={x:PX,t:0};G.hold=false;G.buf=0;
+    if(G.bier>=3&&G.boost<3.4&&G.y===0&&!G.fans.some(o=>o.x>PX-90&&o.x<PX+190)&&!G.borden.some(o=>o.x>PX-70&&o.x<PX+150)&&(G.endless||G.km<DOEL-.05)){G.bier=0;G.safe=0;G.state='plas';G.geplast=true;G.struik={x:PX,t:0};G.hold=false;G.buf=0;
       G.obs=G.obs.filter(o=>o.x>PX+210);G.items=G.items.filter(o=>o.x>PX+130);toast('Even plassen!',3900,'Drie biertjes, hè');return}
     for(const f of G.fans)if(f.n==='Merel'&&!f.kus&&f.x<PX+34){f.kus=true;G.kud+=5;float('Kus van Merel! +5 kudos',PX+30,G.y+128);beep(784,.12,1047,'triangle',.08);beep(1047,.2,1319,'triangle',.08,.12);for(let i=0;i<8;i++)G.parts.push({x:PX+rnd(0,40),y:GY-G.y-rnd(60,100),vx:rnd(-40,90),vy:rnd(-200,-90),t:rnd(.7,1.2),col:'#e0314f',r:5,h:1})}
     spawn(dx);
     for(const o of G.items){if(!o.got&&Math.abs(o.x-PX-4)<25&&o.y>G.y-14&&o.y<G.y+88){o.got=true;
-      if(o.b){G.boost=4.6;G.bier++;toast('Biertje! Even geen pijn meer.',1500);[392,523,659,784].forEach((f,i)=>beep(f,.12,f,'triangle',.09,i*.08));burst(o.x,GY-o.y,14,['#fff8e6','#f0a53c'])}
+      if(o.b){G.boost=4.6;G.bier++;toast(G.bier===3?'Derde biertje! Oei...':'Biertje! Even geen pijn meer.',1500);[392,523,659,784].forEach((f,i)=>beep(f,.12,f,'triangle',.09,i*.08));burst(o.x,GY-o.y,14,['#fff8e6','#f0a53c'])}
       else{G.kud++;beep(988,.07,1319,'triangle',.06);if(G.kud%6===0)float('Kudo van '+pick(VRIENDEN),PX+20,G.y+122)}}}
     G.items=G.items.filter(o=>!o.got&&o.x>-60);
     for(const o of G.obs){const d=OB[o.ty],b=d.y||0;
