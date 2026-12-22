@@ -182,10 +182,10 @@ try{const b=atob($('lied').textContent.trim()),u=new Uint8Array(b.length);for(le
   new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(2,1,44100).decodeAudioData(u.buffer,d=>{lied=d;$('lied').remove();if(wens)speel(...wens)},()=>{})}catch(e){}
 
 /* ---------- wereld ---------- */
-let W=400,H=700,S=1,GY=500; const PX=66, U=2000;
+let W=400,H=700,S=1,GY=500; const PX=54, U=2000;
 const G={state:'menu',km:0};
 const size=()=>{const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio||1,2);
-  S=Math.max(w/800,Math.min(w/325,h/560));W=w/S;H=h/S;GY=H*(h>w?.7:.74);cv.width=w*d;cv.height=h*d;S*=d};
+  S=Math.max(w/800,Math.min(w/275,h/470));W=w/S;H=h/S;GY=H*(h>w?.7:.74);cv.width=w*d;cv.height=h*d;S*=d};
 addEventListener('resize',size);size();
 
 // lucht boven, lucht onder, ver, midden, gras, pad, donkerte
@@ -574,7 +574,7 @@ function draw(dt){
   const hz=mix(p[1],p[2],.4).replace('rgb','rgba'),hg=c.createLinearGradient(0,GY-260,0,GY-90);hg.addColorStop(0,hz.replace(')',',0)'));hg.addColorStop(1,hz.replace(')',',.24)'));c.fillStyle=hg;c.fillRect(-300,GY-260,W+600,252);
   ground(p,n);if(kerst())sneeuwval(n);
   G.borden.forEach(o=>{if(o.kom)return at(o.x,GY-6,()=>inked(komboord));at(o.x,GY-8,()=>inked(()=>{box(-46,-6,5,8,'#555');box(41,-6,5,8,'#555');box(-56,-34,112,30,'#fffdf8',3);box(-56,-9,112,5,'#d94600');if(!INK){box(-54,-32,108,2,'#ffffff');box(-56,-10.5,112,1.5,'#0000001f')}txt('Telengy',0,-14,21,'#1d2430',800,100)}))});
-  if(G.fin){const bs=Math.min(1.5,(GY-24)/308),fx=G.fin.x;at(fx-36,GY-6,()=>inked(brewery),bs);
+  if(G.fin){const bs=Math.min(1.5,(GY/Math.min(1,W/400)-24)/308),fx=G.fin.x;at(fx-36,GY-6,()=>inked(brewery),bs);
     VRIENDEN.map((f,i)=>i).filter(i=>i!==MEREL).forEach((i,k)=>at(fx+122+k*30,GY-(k%2?3:9),()=>inked(()=>vriend(i,G.t+i),undefined,1.4),1.42));
     at(fx+92,GY-3,()=>inked(()=>person('','#8a8278',0,G.t,1),undefined,1.4),1.42);
     at(fx+50,GY-1,()=>{at(0,0,()=>inked(()=>vriend(MEREL,G.t),undefined,1.4),1.45);if(G.wait>0)ballon('Merel','Mijn man!',40)});
