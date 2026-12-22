@@ -182,10 +182,10 @@ try{const b=atob($('lied').textContent.trim()),u=new Uint8Array(b.length);for(le
   new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(2,1,44100).decodeAudioData(u.buffer,d=>{lied=d;$('lied').remove();if(wens)speel(...wens)},()=>{})}catch(e){}
 
 /* ---------- wereld ---------- */
-let W=400,H=700,S=1,GY=500; const PX=90, U=2000;
+let W=400,H=700,S=1,GY=500; const PX=66, U=2000;
 const G={state:'menu',km:0};
 const size=()=>{const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio||1,2);
-  S=Math.max(w/800,Math.min(w/400,h/560));W=w/S;H=h/S;GY=H*.74;cv.width=w*d;cv.height=h*d;S*=d};
+  S=Math.max(w/800,Math.min(w/325,h/560));W=w/S;H=h/S;GY=H*(h>w?.7:.74);cv.width=w*d;cv.height=h*d;S*=d};
 addEventListener('resize',size);size();
 
 // lucht boven, lucht onder, ver, midden, gras, pad, donkerte
@@ -560,7 +560,7 @@ function draw(dt){
   c.setTransform(S,0,0,S,0,0);
   const g=c.createLinearGradient(0,0,0,GY);g.addColorStop(0,p[0]);g.addColorStop(1,p[1]);c.fillStyle=g;c.fillRect(0,0,W,H);
   if(menu)voet=$('start').firstElementChild.getBoundingClientRect().top*H/innerHeight-16;
-  const zt=menu?clamp((voet-12)/138,1,Math.min(2.3,H/300)):1;G.zoom+=(zt-G.zoom)*Math.min(1,dt*5);const z=G.zoom,q=vooraan+=((menu?1:0)-vooraan)*Math.min(1,dt*5);
+  const zt=menu?clamp((voet-12)/138,.75,Math.min(2.3,H/300)):G.fin?Math.min(1,W/400):1;G.zoom+=(zt-G.zoom)*Math.min(1,dt*5);const z=G.zoom,q=vooraan+=((menu?1:0)-vooraan)*Math.min(1,dt*5);
   c.save();const tx=PX+(W/2-20-PX)*q,ty=GY+(voet-GY)*q;c.translate(tx,ty);c.scale(z,z);
   if(G.boost>0&&!calm)c.rotate(Math.sin(G.t*2.5)*.007);c.translate(-PX,-GY);
   // zon of maan
